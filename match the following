@@ -1,0 +1,51 @@
+import pygame
+
+pygame.init()
+screen = pygame.display.set_mode((700,600))
+pygame.display.set_caption("Match the following")
+
+apple = pygame.image.load("apple.png")
+apple = pygame.transform.scale((50,50))
+screen.blit(apple,(350,100))
+
+orange = pygame.image.load("orange.png")
+orange = pygame.transform.scale((50,50))
+screen.blit(orange,(350,200))
+
+mango = pygame.image.load("mango.png")
+mango = pygame.transform.scale((50,50))
+screen.blit(mango,(350,300))
+
+coconut = pygame.image.load("coconut.png")
+coconut = pygame.transform.scale((50,50))
+screen.blit(coconut,(350,400))
+
+font = pygame.font.SysFont("arial",60)
+text1 = font.render("apple",True,(0,0,0))
+text2 = font.render("orange",True,(0,0,0))
+text3 = font.render("mango",True,(0,0,0))
+text4 = font.render("coconut",True,(0,0,0))
+
+screen.blit(text2,(350,100))
+screen.blit(text1,(350,200))
+screen.blit(text4,(350,300))
+screen.blit(text3,(350,400))
+
+pygame.display.update()
+
+running = True
+while running:
+    screen.fill("black")
+    event = pygame.event.poll()
+    if event.type == pygame.MOUSEBUTTONDOWN:
+        pos = pygame.mouse.get_pos()
+        pygame.draw.circle(screen,(0,0,0),pos,20,0)
+        pygame.display.update()
+    elif event.type == pygame.MOUSEBUTTONUP:
+        pos2 = pygame.mouse.get_pos()
+        pygame.draw.line(screen,(0,0,0),pos,pos2,5)
+        pygame.draw.circle(screen(0,0,0),pos2,20,0)
+        pygame.display.update()
+
+
+
